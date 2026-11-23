@@ -643,10 +643,12 @@ h1{white-space:nowrap;letter-spacing:-.01em}
 #projects .back,#projects .sh,#projects .svc-title,#projects .svc-sub,#projects .maint,#consulting .back,#consulting .sh,#consulting .svc-title,#consulting .svc-sub,#consulting .maint{animation:svc-in .8s cubic-bezier(.2,.8,.2,1) both}
 #projects .back,#consulting .back{animation-delay:.05s}#projects .sh,#consulting .sh{animation-delay:.12s}#projects .svc-title,#consulting .svc-title{animation-delay:.2s}#projects .svc-sub,#consulting .svc-sub{animation-delay:.26s}#projects .maint,#consulting .maint{animation-delay:.32s}
 .maint{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:56px 20px;margin-top:8px;border:1px dashed var(--border2);border-radius:14px;background:var(--raise)}
-.gears{position:relative;width:112px;height:84px;margin-bottom:14px;color:var(--text2)}
-.gear{position:absolute;display:block;opacity:.9}[data-theme=light] .gear{filter:invert(1)}
-.gear.gear-a{width:68px;height:68px;left:0;top:0;animation:gear-cw 3s linear infinite}
-.gear.gear-b{width:48px;height:48px;right:0;bottom:0;opacity:.6;animation:gear-ccw 2.1s linear infinite}
+.gear-loader{display:block;width:112px;height:auto;margin:0 auto 16px;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible;--t:8s}
+.gear-loader .g-big{stroke:var(--text);stroke-width:1.2}
+.gear-loader .g-small{stroke:var(--text2);stroke-width:1.2;opacity:.65}
+.gear-loader .spin{transform-origin:0 0;animation:gear-cw var(--t) linear infinite}
+.gear-loader .spin.rev{animation-name:gear-ccw;animation-duration:calc(var(--t)*.75)}
+@media(prefers-reduced-motion:reduce){.gear-loader{--t:32s}}
 .maint-t{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--text)}
 .maint-s{margin:0;font-size:14px}
 @keyframes gear-cw{to{transform:rotate(360deg)}}
@@ -804,33 +806,34 @@ html.lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   .side-head{position:sticky;top:0;z-index:3;flex:none;height:63px;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--border)}
   .side .only-m{display:grid}
   .side-scroll,.side-scroll.can-scroll:not(.at-end){flex:none;overflow:visible;margin:26px 24px 0;padding:0;min-height:0;-webkit-mask-image:none;mask-image:none}
-  .nav{gap:24px;font-size:18px;color:var(--text2)}
-  .nav .ic{width:20px;height:20px}
-  .nav a{gap:18px;padding:2px 0;-webkit-tap-highlight-color:transparent}
+  .nav{gap:22px;font-size:14px;color:var(--text2)}
+  .nav .ic{width:18px;height:18px}
+  .nav a{gap:14px;padding:2px 0;-webkit-tap-highlight-color:transparent}
   .nav a:active{color:var(--text)}
   .nav a.on{transform:none;color:var(--text);font-weight:600}
   .nav a::before{display:none}
   .nav.sep{margin-top:30px;padding-top:30px}
   .side-foot{flex:none;padding:8px 24px calc(32px + env(safe-area-inset-bottom,0px));font-size:14px}
   .keys{margin-top:22px;gap:18px;padding:22px 0}
-  .keys button{font-size:17px}
+  .keys button{font-size:14px}
   .keys kbd,.keys span{display:none}
   .grp{gap:12px;padding:22px 0}
   .faces img{width:32px;height:32px}
-  .vline{font-size:13.5px}
-  .chat-link{font-size:16px;gap:14px}
+  .vline{font-size:14px}
+  .chat-link{font-size:14px;gap:12px}
   .tools{padding:22px 0 16px}
   .mode button{width:36px;height:34px}
   .sound{width:42px;height:42px}
-  .reach{font-size:13px;margin-right:0}
+  .reach{font-size:14px;margin-right:0}
   .mail{font-size:14px;margin-right:0}
   .side.open .nav a,.side.open .side-foot>*{animation:menuItem .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 38ms + 90ms)}
   .side.open.closing .nav a,.side.open.closing .side-foot>*{animation:none}
   html.menu-open,html.menu-open body{overflow:hidden}
 }
-@keyframes menuIn{from{opacity:0}to{opacity:1}}
-@keyframes menuOut{to{opacity:0}}
-@keyframes menuItem{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* the sheet is revealed by a clip wipe (no fade, no movement): the name + icon stay exactly where the top bar has them */
+@keyframes menuIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes menuOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes menuItem{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.side.open,.side.open *{animation:none!important}}
 
 /* theme switch: circle reveal (View Transitions) + fallback fade */
@@ -873,10 +876,10 @@ html.theme-fade,html.theme-fade *,html.theme-fade *::before,html.theme-fade *::a
   .side.open .side-head{padding-right:calc(16px + var(--sbw,0px))}
   .side.open::-webkit-scrollbar{display:none}
   .side.open .side-head .brand{transform:none}
-  .side.open .side-head .icon-btn svg{animation:iconIn .38s cubic-bezier(.2,.8,.2,1)}
+  .side.open .side-head .icon-btn svg{animation:none}
   .side.open.closing .side-head .icon-btn svg{animation:none}
-  .side.open{animation-duration:.28s;animation-timing-function:ease}
-  .side.open.closing{animation-duration:.22s}
+  .side.open{animation-duration:.38s;animation-timing-function:cubic-bezier(.25,.8,.25,1);will-change:clip-path}
+  .side.open.closing{animation-duration:.28s;animation-timing-function:cubic-bezier(.45,0,.55,1)}
 }
 @keyframes iconIn{from{opacity:0;transform:rotate(-80deg) scale(.7)}to{opacity:1;transform:none}}
 
@@ -949,3 +952,16 @@ section:has(> .back:first-child){padding-top:28px}
 .ok-wrap.show .ok-bar{animation:ok-bar 9s linear forwards}
 @keyframes ok-bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.ok-card,.ok-wrap{transition:none}.ok-ring,.ok-tick{animation:none!important;stroke-dashoffset:0}.ok-bar,.ok-badge::after{display:none}}
+
+/* home projects: sample icons under tools (4 cards, same tile style) */
+.cc-ico.full{overflow:hidden;padding:0}
+.cc-ico.full img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.proj-certs .cert-card:nth-child(n){grid-column:span 3}
+.proj-certs .cc-in{padding:20px 8px 16px}
+.proj-certs h3{font-size:14px}
+.proj-certs p{font-size:9.5px;letter-spacing:.06em}
+.proj-certs em{font-size:10px;letter-spacing:.08em;gap:5px}
+@media(max-width:560px){
+  .certs.proj-certs .cert-card:nth-child(n){grid-column:auto}
+  .certs.proj-certs .cert-card:first-child{grid-column:auto}
+}

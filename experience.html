@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Experience — Robin Francisco</title>
+  <title>Experience - Robin Francisco</title>
   <meta name="description" content="Experience of Robin Francisco — Digital Marketing Manager at Miqa, freelance Graphic Artist at Social Space, and Graphic Designer intern at Techfactors.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://yourdomain.com/experience">
-  <meta property="og:title" content="Experience — Robin Francisco">
+  <meta property="og:title" content="Experience - Robin Francisco">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32.png">
   <link rel="icon" type="image/png" href="img/favicon/favicon.png">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:wght@400&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap">
-  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="style.css?v=36">
   <script src="dev-links.js" defer></script>
   <script>try{var t=localStorage.getItem('mode');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(t==='system'&&matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
@@ -74,7 +74,7 @@
             <h4>Digital Marketing Manager</h4>
             <p class="role-date" data-start="2025-10" data-end="present" data-mode="full">Oct 2025 – Present · 1 yr 2 mos</p>
             <p class="role-desc">Designs and produces high-quality graphics, advertisements, and marketing collaterals to strengthen brand identity across digital platforms. Manages creative production from concept to final delivery, including campaign content and ad creatives for social media. Edits videos and short-form content using Premiere Pro, After Effects and CapCut. Builds and maintains web pages using HTML, CSS and JavaScript, applying my programming skills to marketing work. Works closely with the team to keep every campaign consistent, on brand and on deadline.</p>
-            <div class="sk"><span>Digital Marketing</span><span>Graphic Design</span><span class="ex">Social Media</span><span class="ex">Ad Creatives</span><span class="ex">Campaign Content</span><span class="ex">Creative Production</span><span class="ex">Adobe Photoshop</span><span class="ex">Adobe InDesign</span><span class="ex">Adobe Illustrator</span><span class="ex">Canva</span><span class="ex">CapCut</span><span class="ex">Adobe Premiere Pro</span><span class="ex">Adobe After Effects</span><span class="ex">HTML</span><span class="ex">CSS</span><span class="ex">JavaScript</span><button class="more" type="button" data-n="14" aria-expanded="false">+14 skills</button></div>
+            <div class="sk"><span>Digital Marketing</span><span>Graphic Design</span><span class="ex">Social Media</span><span class="ex">Ad Creatives</span><span class="ex">Campaign Content</span><span class="ex">Creative Production</span><span class="ex">Adobe Photoshop</span><span class="ex">Adobe InDesign</span><span class="ex">Adobe Illustrator</span><span class="ex">Canva</span><span class="ex">CapCut</span><span class="ex">Adobe Premiere Pro</span><span class="ex">Adobe After Effects</span><span class="ex">HTML</span><span class="ex">CSS</span><span class="ex">JavaScript</span><span class="ex">Tailwind CSS</span><span class="ex">TypeScript</span><span class="ex">Python</span><span class="ex">Node.js</span><span class="ex">VS Code</span><span class="ex">GitHub</span><span class="ex">Vercel</span><span class="ex">Supabase</span><span class="ex">PostgreSQL</span><span class="ex">Meta Business Suite</span><span class="ex">Meta Pixel</span><span class="ex">Claude</span><span class="ex">Gemini</span><span class="ex">ChatGPT</span><span class="ex">Google Flow</span><span class="ex">Meta AI</span><span class="ex">n8n</span><span class="ex">Manus</span><button class="more" type="button" data-n="32" aria-expanded="false">+32 skills</button></div>
           </div>
         </div>
       </article>
@@ -142,11 +142,35 @@
   function applyMode(m){var t=m==='system'?(mq.matches?'light':'dark'):m;root.dataset.theme=t;$$('.mode button').forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});try{localStorage.setItem('mode',m)}catch(e){}}
   var saved='dark';try{saved=localStorage.getItem('mode')||'dark'}catch(e){}
   applyMode(saved);
-  $$('.mode button').forEach(function(b){b.addEventListener('click',function(){applyMode(b.dataset.mode)})});
+  /* theme switch: a circle grows out of the tapped button (View Transitions), soft cross-fade elsewhere - same as Summary */
+  function switchMode(m,btn){
+    var next=m==='system'?(mq.matches?'light':'dark'):m;
+    if(next===root.dataset.theme){applyMode(m);return}
+    var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(document.startViewTransition&&!calm&&btn){
+      var r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+      var end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+      var vt=document.startViewTransition(function(){applyMode(m)});
+      vt.ready.then(function(){
+        root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},
+          {duration:650,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'});
+      }).catch(function(){});
+    }else if(!calm){
+      root.classList.add('theme-fade');applyMode(m);
+      setTimeout(function(){root.classList.remove('theme-fade')},450);
+    }else applyMode(m);
+  }
+  $$('.mode button').forEach(function(b){b.addEventListener('click',function(){switchMode(b.dataset.mode,b)})});
   var side=$('#side');
-  $('#menu-open').addEventListener('click',function(){side.classList.add('open')});
-  $('#menu-close').addEventListener('click',function(){side.classList.remove('open')});
-  $$('#side a').forEach(function(a){a.addEventListener('click',function(){side.classList.remove('open')})});
+  /* mobile menu: soft fade/slide in, staggered items, soft fade out (same as home) */
+  var menuTimer=null,root=document.documentElement;
+  $$('#side .nav a, #side .side-foot > *').forEach(function(el,i){el.style.setProperty('--i',i)});
+  function openMenu(){clearTimeout(menuTimer);side.classList.remove('closing');root.style.setProperty('--sbw',Math.max(0,innerWidth-root.clientWidth)+'px');side.classList.add('open');root.classList.add('menu-open');side.scrollTop=0}
+  function closeMenu(now){root.classList.remove('menu-open');if(!side.classList.contains('open'))return;clearTimeout(menuTimer);if(now===true||matchMedia('(prefers-reduced-motion: reduce)').matches){side.classList.remove('open','closing');return}side.classList.add('closing');menuTimer=setTimeout(function(){side.classList.remove('open','closing')},300)}
+  $('#menu-open').addEventListener('click',openMenu);
+  $('#menu-close').addEventListener('click',function(){closeMenu()});
+  $$('#side a').forEach(function(a){a.addEventListener('click',function(){closeMenu()})});
+  addEventListener('resize',function(){if(innerWidth>=1024)closeMenu(true)});
   $$('.plan-more:not(.ghost)').forEach(function(b){b.addEventListener('click',function(){
     var card=b.closest('.plan'),open=card.classList.toggle('open');
     b.setAttribute('aria-expanded',open);

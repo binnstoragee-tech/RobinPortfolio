@@ -28,6 +28,19 @@
       ]
     },
     {
+      "source": "/img/(videos|graphics)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        },
+        {
+          "key": "Accept-Ranges",
+          "value": "bytes"
+        }
+      ]
+    },
+    {
       "source": "/(admin|login)",
       "headers": [
         {

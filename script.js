@@ -54,7 +54,7 @@
     clearTimeout(menuTimer);
     if (now === true || matchMedia('(prefers-reduced-motion: reduce)').matches) { side.classList.remove('open', 'closing'); return; }
     side.classList.add('closing');
-    menuTimer = setTimeout(function () { side.classList.remove('open', 'closing'); }, 240);
+    menuTimer = setTimeout(function () { side.classList.remove('open', 'closing'); }, 300);
   }
   $('#menu-open').addEventListener('click', openMenu);
   $('#menu-close').addEventListener('click', function () { closeMenu(); });

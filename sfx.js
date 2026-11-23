@@ -41,8 +41,8 @@
   window.sfxPlay = play;
 
   /* what counts as a "feature" and which sound it makes */
-  var TICK = '#side .nav a, #ask-open, #tt-open, #chat-open, .keys button, .chat-link, .mode button, .sound, .sh > a, .links a, .mail, .tour-pill button, .back, .plan-btn, .plan-more, .ask-chips button';
-  var POP = '.tile, .proj, .cert-card, .node, .nums a, .collabs a, .collabs > *, .row, .plan, .ach a, .sk .more';
+  var TICK = '#side .nav a, #ask-open, #tt-open, #chat-open, .keys button, .chat-link, .mode button, .sound, .sh > a, .links a, .mail, .tour-pill button, .back, .plan-btn, .plan-more, .ask-chips button, .pj-btn, .pj-row .go, .feat-link';
+  var POP = '.tile, .proj, .cert-card, .node, .nums a, .collabs a, .collabs > *, .row, .plan, .ach a, .sk .more, .pick, .pj, .pj-row, .pj-li, .feat';
 
   function pick(el) {
     if (!el || !el.closest) return null;
@@ -69,7 +69,7 @@
 
   /* press: only on buttons / links, so every tap gets feedback (including phones) */
   document.addEventListener('click', function (e) {
-    var t = e.target && e.target.closest && e.target.closest('a, button'); if (!t) return;
+    var t = e.target && e.target.closest && e.target.closest('a, button, .pj, .feat'); if (!t) return;
     if (t.id === 'sound') return; /* the toggle plays its own test sound */
     play('click');
   }, true);

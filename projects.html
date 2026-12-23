@@ -619,13 +619,29 @@
       <h1 class="svc-title">Reels</h1>
       <p class="muted svc-sub">Vertical short-form edits and ad reels with captions.</p>
       <div class="cat-list" id="list-ve-reels">
-      <header class="sh sub pj-sub" style="margin-top:6px"><h3>reels</h3><span>1</span></header>
+      <header class="sh sub pj-sub" style="margin-top:6px"><h3>reels</h3><span>3</span></header>
+      <article class="vid tall">
+        <div class="vid-media"><video controls playsinline preload="metadata" poster="img/videos/adflare-animation-reel.webp" width="720" height="1280" aria-label="AdFlare animation reel"><source src="img/videos/adflare-animation-reel.mp4" type="video/mp4"></video></div>
+        <div class="vid-body">
+          <div class="pj-tags"><span>Reel</span><span>Animation</span><span>9:16</span></div>
+          <h3>AdFlare Animation</h3>
+          <p>Short character animation reel with captions.</p>
+        </div>
+      </article>
       <article class="vid tall">
         <div class="vid-media"><video controls playsinline preload="metadata" poster="img/videos/mazi-daiwa-reel.webp" width="720" height="1280" aria-label="MAZI Daiwa hand soap reel"><source src="img/videos/mazi-daiwa-reel.mp4" type="video/mp4"></video></div>
         <div class="vid-body">
           <div class="pj-tags"><span>Reel</span><span>Product ad</span><span>9:16</span></div>
           <h3>MGT x Daiwa</h3>
           <p>Melon hand soap product reel.</p>
+        </div>
+      </article>
+      <article class="vid tall">
+        <div class="vid-media"><video controls playsinline preload="metadata" poster="img/videos/adflare-story-reel.webp" width="720" height="1280" aria-label="AdFlare animated story reel"><source src="img/videos/adflare-story-reel.mp4" type="video/mp4"></video></div>
+        <div class="vid-body">
+          <div class="pj-tags"><span>Reel</span><span>Animated story</span><span>9:16</span></div>
+          <h3>AdFlare Story Ad</h3>
+          <p>Animated Tagalog story ad with captions.</p>
         </div>
       </article>
       </div>
@@ -708,7 +724,7 @@
   /* video: lighter 720p file on small screens / data saver, only one plays at a time */
   var small=matchMedia('(max-width:700px)').matches||(navigator.connection&&navigator.connection.saveData);
   $$('video').forEach(function(v){
-    if(small&&v.dataset.sm){v.src=v.dataset.sm;v.load()}
+    if(small&&v.dataset.sm){v.addEventListener('error',function(){v.removeAttribute('src');v.load()},{once:true});v.src=v.dataset.sm;v.load()}
     v.addEventListener('play',function(){$$('video').forEach(function(o){if(o!==v)o.pause()})});
   });
   /* graphic design: click a poster to view it full size */
